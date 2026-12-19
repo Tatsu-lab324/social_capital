@@ -15,25 +15,38 @@ services:
       interval: 5s
       timeout: 3s
       retries: 10
+
+  backend:
+    # FastAPI側の定義(仮)
+    build:
+      context: ./backend
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
   frontend:
     build:
       context: ./frontend
-      terget: dev
+      target: dev            # 本番・ステージングは runtime
     ports:
       - "127.0.0.1:3000:3000"
     environment:
       TZ: Asia/Tokyo
-      NODE_ENV: development
-      # macOS/WindowsでバインドマウントのHMRが効かない場合に有効
-      WATCHPACK_POLLING: "true"
+      # ブラウザ向け(ホストから見えるURL)
+      NEXT_PUBLIC_API_BASE_URL: http://localhost:8000
+      # SSR/サーバー側 fetch 用(Composeネットワーク内の名前)
+      API_BASE_URL: http://backend:8000
     volumes:
       - ./frontend:/app
       - frontend_node_modules:/app/node_modules
       - frontend_next:/app/.next
-    # DBを使う場合は有効化
-    # depends_on:
-    #   db:
-    #     condition: service_healthy
+    depends_on:
+      - backend
+
+  
+
 volumes:
   social_capital_volume:
   frontend_node_modules:
