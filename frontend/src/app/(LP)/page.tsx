@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { FirstView } from "@/components/sections/LP/FirstView";
 import { Challenge } from "@/components/sections/LP/Challenge";
 import { Reasons } from "@/components/sections/LP/Reasons";
