@@ -21,13 +21,13 @@ export function Button({
   className = "",
   ...props
 }: Props) {
-  const s = sizeStyles[size];
+  const sizeStyle = sizeStyles[size];
   return (
     <Link
-      className={`inline-flex items-center gap-3 rounded-[40px] bg-[#253bd0] font-bold leading-6 text-white transition hover:opacity-90 ${s.link} ${className}`}
+      className={`inline-flex items-center gap-3 rounded-[40px] bg-[#253bd0] font-bold leading-6 text-white transition hover:opacity-90 ${sizeStyle.link} ${className}`}
       {...props}
     >
-      <span className={s.label}>{children}</span>
+      <span className={sizeStyle.label}>{children}</span>
       {icon && <span className="text-[18px]" aria-hidden>{icon}</span>}
     </Link>
   );

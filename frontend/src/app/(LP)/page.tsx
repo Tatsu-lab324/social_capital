@@ -8,7 +8,7 @@ import { FAQ } from "@/components/sections/LP/FAQ";
 import { CTA } from "@/components/sections/LP/CTA";
 export default function Home() {
   return (
-    <div>
+    <div className="scroll-mt-19">
       <FirstView />
       <Challenge />
       <Reasons />
